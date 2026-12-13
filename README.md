@@ -1,5 +1,7 @@
 # Travel Explorer
 
+**Live site: [travel-explorer-one-xi.vercel.app](https://travel-explorer-one-xi.vercel.app)**
+
 A polished, responsive travel **discovery** website: browse curated destinations, explore them by category and save the places you love. Built with a premium editorial travel-magazine aesthetic.
 
 This project is built in stages. **All five stages are complete:** foundation and homepage, explore & search, details & favourites, global destination search, and the final polish & deployment pass.
