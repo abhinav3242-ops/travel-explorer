@@ -1,0 +1,128 @@
+.inspiration {
+  background-color: var(--color-ivory);
+}
+
+.inspiration__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.inspiration__media {
+  margin: 0;
+}
+
+.inspiration__plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+}
+
+.inspiration__plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(248, 246, 240, 0.16);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.inspiration__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.inspiration__plate:hover .inspiration__image {
+  transform: scale(1.02);
+}
+
+.inspiration__caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.inspiration__caption::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-line);
+}
+
+.inspiration__caption-num {
+  color: var(--color-gold-ink);
+}
+
+.inspiration__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.inspiration__title {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.inspiration__title em {
+  font-style: italic;
+  color: var(--color-olive);
+}
+
+.inspiration__text {
+  max-width: 44ch;
+  margin-top: 22px;
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.inspiration__quote {
+  position: relative;
+  margin: 30px 0 0;
+  padding-left: 22px;
+  border-left: 1px solid var(--color-gold);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+.inspiration__link {
+  margin-top: 34px;
+}
+
+@media (max-width: 900px) {
+  .inspiration__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .inspiration__media {
+    order: 2;
+  }
+
+  .inspiration__content {
+    order: 1;
+  }
+
+  .inspiration__image {
+    aspect-ratio: 16 / 10;
+  }
+}

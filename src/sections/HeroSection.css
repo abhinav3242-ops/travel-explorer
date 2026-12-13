@@ -1,0 +1,220 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(540px, calc(100svh - var(--nav-height)), 840px);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Vignette-style scrim */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 20, 15, 0.38) 0%,
+      rgba(18, 20, 15, 0.12) 40%,
+      rgba(18, 20, 15, 0.7) 100%
+    ),
+    radial-gradient(
+      120% 80% at 20% 80%,
+      rgba(18, 20, 15, 0.45) 0%,
+      transparent 65%
+    );
+}
+
+/* Subtle inner frame */
+.hero__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(248, 246, 240, 0.08);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-block: clamp(72px, 11vh, 120px);
+  color: var(--color-white);
+  /* Orchestrated entrance: single reveal moment */
+  animation: hero-entrance 900ms var(--ease-out) both;
+}
+
+@keyframes hero-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__eyebrow {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-sand);
+}
+
+.hero__title {
+  max-width: 15ch;
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: 1.01;
+  letter-spacing: -0.02em;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--color-sand);
+}
+
+.hero__lede {
+  max-width: 52ch;
+  font-size: clamp(0.97rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(560px, 100%);
+  margin-top: 6px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 64px -36px rgba(18, 20, 15, 0.65);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.hero__search:focus-within {
+  border-color: var(--color-olive);
+  box-shadow: 0 0 0 3px rgba(95, 101, 71, 0.22),
+    0 32px 80px -40px rgba(18, 20, 15, 0.7);
+}
+
+.hero__search-icon {
+  flex-shrink: 0;
+  color: var(--color-ink-muted);
+}
+
+.hero__search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-charcoal);
+  font-size: 0.93rem;
+}
+
+.hero__search-input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.hero__search-input:focus {
+  outline: none;
+}
+
+.hero__search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.hero__search-button {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.hero__search-button:hover {
+  background-color: var(--color-olive);
+  transform: translateY(-1px);
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.hero__cta svg {
+  transition: transform var(--transition);
+}
+
+.hero__cta:hover {
+  color: var(--color-sand);
+  border-color: var(--color-sand);
+}
+
+.hero__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* Photo credit */
+.hero__credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 20px;
+  z-index: 2;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 92svh;
+    align-items: center;
+  }
+
+  .hero__search {
+    padding: 6px 6px 6px 16px;
+  }
+
+  .hero__search-button {
+    padding: 11px 18px;
+  }
+
+  .hero__credit {
+    display: none;
+  }
+}

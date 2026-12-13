@@ -1,0 +1,33 @@
+.error-boundary {
+  min-height: 60svh;
+  background-color: var(--color-ivory);
+}
+
+.error-boundary__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.error-boundary__lead {
+  margin-top: 0;
+}
+
+.error-boundary__reload {
+  margin-top: 12px;
+  padding: 10px 22px;
+  border: 1px solid var(--color-charcoal);
+  border-radius: var(--radius-pill);
+  color: var(--color-charcoal);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.error-boundary__reload:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+}

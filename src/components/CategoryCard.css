@@ -1,0 +1,110 @@
+.category-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-cream);
+  isolation: isolate;
+  text-align: left;
+}
+
+.category-card[aria-pressed="true"] {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
+.category-card[aria-pressed="true"] .category-card__shade {
+  opacity: 0.92;
+}
+
+.category-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid rgba(248, 246, 240, 0.14);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.category-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 17, 12, 0) 40%,
+    rgba(15, 17, 12, 0.8) 100%
+  );
+  transition: opacity var(--transition);
+}
+
+.category-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 20px 18px;
+  color: var(--color-white);
+}
+
+.category-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.category-card__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.category-card__caption {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.category-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  transition: transform var(--transition), background-color var(--transition),
+    border-color var(--transition);
+}
+
+.category-card:hover .category-card__image {
+  transform: scale(1.05);
+}
+
+.category-card:hover .category-card__arrow {
+  transform: translate(2px, -2px);
+  background-color: rgba(248, 246, 240, 0.16);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.category-card:hover .category-card__shade {
+  opacity: 0.9;
+}

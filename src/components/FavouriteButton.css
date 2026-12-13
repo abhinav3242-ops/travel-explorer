@@ -1,0 +1,58 @@
+.favourite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: var(--radius-pill);
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition), transform var(--transition);
+}
+
+/* Floating over card photography; 42px keeps the touch target comfortable */
+.favourite-button--icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(248, 246, 240, 0.28);
+  background-color: rgba(18, 20, 15, 0.42);
+  color: var(--color-ivory);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.favourite-button--icon:hover {
+  background-color: rgba(18, 20, 15, 0.72);
+  transform: translateY(-1px);
+}
+
+.favourite-button--icon.favourite-button--saved {
+  color: var(--gold-400);
+  border-color: rgba(194, 168, 120, 0.55);
+}
+
+/* Labelled button on the detail hero */
+.favourite-button--hero {
+  padding: 11px 20px;
+  border: 1px solid rgba(248, 246, 240, 0.34);
+  background-color: rgba(18, 20, 15, 0.34);
+  color: var(--color-ivory);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.favourite-button--hero:hover {
+  border-color: rgba(248, 246, 240, 0.7);
+  background-color: rgba(18, 20, 15, 0.55);
+}
+
+.favourite-button--hero.favourite-button--saved {
+  color: var(--gold-400);
+  border-color: rgba(194, 168, 120, 0.6);
+}
+
+.favourite-button:active {
+  transform: scale(0.97);
+}

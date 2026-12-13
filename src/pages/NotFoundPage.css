@@ -1,0 +1,27 @@
+.not-found {
+  min-height: 60svh;
+  background-color: var(--color-ivory);
+}
+
+.not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.not-found__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  color: var(--color-olive);
+}
+
+.not-found__lead {
+  margin-top: 0;
+}
